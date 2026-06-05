@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-import 'language_controller.dart';
 
 class AppTranslations extends Translations {
   @override

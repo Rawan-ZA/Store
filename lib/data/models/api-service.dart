@@ -2,14 +2,10 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:store_app/core/constant/api_contants.dart';
 
-import '../../controllers/category_controller.dart';
 import 'category_model.dart';
 
 
 class ApiService {
-  // static const String baseUrl =
-  // "https://tullana.toldpath.com/api/customer/categories"; // استبدله برابط الـ API الخاص بك
-
   static Future<MainCategoryResponse?> getCategoryProducts() async {
     try {
       final response = await

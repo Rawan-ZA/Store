@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:store_app/routes/app_routes.dart';
 import 'package:store_app/views/Auth/otp.dart';
 import 'package:store_app/views/Auth/reset_password.dart';
+import 'package:store_app/views/checkout/orders_screen.dart';
 import 'package:store_app/views/sidebarItems/about_us.dart';
 import 'package:store_app/views/sidebarItems/privcy.dart';
 import 'package:store_app/views/sidebarItems/terms_screen.dart';
@@ -37,6 +38,7 @@ class AppPages {
     GetPage(name: AppRoutes.explore, page: () => Explore()),
     GetPage(name: AppRoutes.favourite, page: () => Favoruite()),
     GetPage(name: AppRoutes.cart, page: () => Cart()),
+    GetPage(name: AppRoutes.orders, page: () => OrdersScreen()),
     GetPage(name: AppRoutes.search, page: () => Search()),
     GetPage(name: AppRoutes.filter, page: () => FilterScreen()),
     GetPage(name: AppRoutes.singleCategory, page: () => SingleCategory()),

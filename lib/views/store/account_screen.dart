@@ -6,8 +6,6 @@ import 'package:store_app/core/theme/app_color.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:store_app/routes/app_routes.dart';
-import 'package:store_app/views/store/widgets/edit_profile.dart';
-
 import '../../controllers/auth_controller.dart';
 import '../../controllers/profile_controller.dart';
 import '../widgets/store_text.dart';
@@ -212,7 +210,7 @@ class _AccountState extends State<Account> {
                             ),
                             StoreText(
                                 value: "${user.email}",
-                                color: const Color(0xff7C7C7C),
+                                color:  Color(0xff7C7C7C),
                                 fontWeight: FontWeight.w300,
                                 fontSize: 15.sp
                             ),
@@ -261,6 +259,9 @@ class _AccountState extends State<Account> {
                                     if (profileItems[index]["title"] == "Delivery Address") {
                                       Get.toNamed(AppRoutes.addressListScreen); // يوجهك لصفحة القائمة التي كتبناها فوق
                                     }
+                                      if(profileItems[index]['title'] == 'Orders'){
+                                        Get.toNamed(AppRoutes.orders);
+                                      }
                                     // يمكنك إضافة باقي الشروط هنا (Orders, Notifications, etc.)
                                   },
                                   icon: Icon(

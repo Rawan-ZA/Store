@@ -1,29 +1,3 @@
-//
-// class CartModel {
-//   bool? status;
-//   List<dynamic>? cart;
-//   CartDetails? cartDetails;
-//
-//   CartModel({this.status, this.cart, this.cartDetails});
-//
-//   CartModel.fromJson(Map<String, dynamic> json) {
-//     status = json['status'];
-//     cart = json['cart'];
-//     cartDetails = json['cart_details'] != null
-//         ? CartDetails.fromJson(json['cart_details'])
-//         : null;
-//   }
-// }
-// class CartDetails {
-//   double? totalCost;
-//   // أضيفي باقي الحقول هنا (tax, delivery_fee...)
-//
-//   CartDetails({this.totalCost});
-//
-//   CartDetails.fromJson(Map<String, dynamic> json) {
-//     totalCost = double.tryParse(json['total_cost'].toString());
-//   }
-// }
 
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
@@ -34,54 +8,13 @@ import '../core/constant/api_contants.dart';
 import '../data/models/cart_model.dart';
 
 class CartController extends GetxController {
-  // متغير لتخزين بيانات السلة بالكامل
   CartResponse? cartData;
 
-  // قائمة المنتجات فقط ليسهل الوصول إليها في ListView
   List<CartItem> cartItems = [];
 
-  // التوكن الخاص بالمستخدم
   String? get token => Get.find<StorageService>().read('token');
 
-  // Future<void> fetchCart() async {
-  //   // إذا لم يكن هناك توكن، لا داعي لطلب البيانات
-  //   if (token == null) return;
-  //
-  //   EasyLoading.show(status: 'جاري تحميل السلة...');
-  //
-  //   try {
-  //     var response = await http.get(
-  //       Uri.parse("https://tullana.toldpath.com/api/customer/cart"),
-  //       headers: {
-  //         'Accept': 'application/json',
-  //         'Authorization': 'Bearer $token',
-  //       },
-  //     );
-  //
-  //     if (response.statusCode == 200) {
-  //       var jsonResponse = json.decode(response.body);
-  //
-  //       if (jsonResponse['status'] == true) {
-  //         // تحويل الـ JSON إلى كائن من نوع CartResponse
-  //         cartData = CartResponse.fromJson(jsonResponse);
-  //
-  //
-  //         // تحديث قائمة المنتجات
-  //         cartItems = cartData?.cart ?? [];
-  //
-  //         print("تم جلب السلة بنجاح: ${cartItems.length} منتج");
-  //       }
-  //     } else {
-  //       print("خطأ في السيرفر: ${response.statusCode}");
-  //     }
-  //   } catch (e) {
-  //     print("Error Fetching Cart: $e");
-  //     EasyLoading.showError("فشل في تحميل السلة");
-  //   } finally {
-  //     update(); // تحديث GetBuilder في الواجهة
-  //     EasyLoading.dismiss();
-  //   }
-  // }
+
   Future<void> fetchCart() async {
     if (token == null) return;
     EasyLoading.show(status: 'Updating...');
@@ -245,10 +178,18 @@ class CartController extends GetxController {
       update();
     }
   }
-
-  // دالة مساعدة لحساب عدد المنتجات الكلي في السلة
+  void clearCart() {
+    cartItems.clear();
+    update();
+  }
   int get totalItemsCount => cartItems.length;
 
-  // دالة مساعدة للحصول على السعر الإجمالي النهائي من السيرفر
-  dynamic get finalTotalCost => cartData?.cartDetails?.totalCost ?? 0;
-}
+  double get finalTotalCost {
+    double total = 0.0;
+    for (var item in cartItems) {
+      double unitPrice = double.tryParse(item.product?.unitPrice.toString() ?? '0') ?? 0.0;
+      int quantity = item.quantity ?? 1;
+      total += (unitPrice * quantity);
+    }
+    return total;
+  }}

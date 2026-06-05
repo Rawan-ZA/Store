@@ -8,6 +8,7 @@ class AppRoutes {
    static const favourite = "/favourite";
    static const cart = "/cart";
    static const filter = "/filter";
+   static const orders = "/orders";
    static const search = "/search";
    static const singleCategory = "/single-category";
    static const productDetails = "/product-details";

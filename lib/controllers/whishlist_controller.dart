@@ -181,7 +181,6 @@ import '../data/models/category_model.dart';
 import 'cart_controller.dart';
 import '../core/localization/storaged_services.dart';
 import '../data/models/whishlist_model.dart';
-import 'category_controller.dart';
 
 class FavoriteController extends GetxController {
   // List to store favorite products

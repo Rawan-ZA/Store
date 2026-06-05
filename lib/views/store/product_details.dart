@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:store_app/controllers/cart_controller.dart';
 import 'package:store_app/core/theme/app_asset.dart';
@@ -63,7 +62,7 @@ class _ProductDetailsState extends State<ProductDetails> {
     );
 
     return ScreenUtilInit(
-      designSize:  Size(414, 896),
+      designSize: Size(414, 896),
       child: Scaffold(
         appBar: AppBar(
           backgroundColor:  Color(0xffffffff),
@@ -94,9 +93,9 @@ class _ProductDetailsState extends State<ProductDetails> {
                   fit: BoxFit.cover,
                   height: 350.h,
                   errorBuilder: (context, error, stackTrace) =>
-                   Icon(Icons.image_not_supported, size: 50),
+                   Icon(Icons.image_not_supported, size: 50.r),
                 )
-                    :  Icon(Icons.image, size: 50),
+                    :  Icon(Icons.image, size: 50.r),
               ),
               Padding(
                 padding: EdgeInsets.all(20).r,
@@ -171,7 +170,8 @@ class _ProductDetailsState extends State<ProductDetails> {
                               ),
                             ),
                             IconButton(
-                              onPressed: () {},
+                              onPressed: () {
+                              },
                               icon: Icon(Icons.add, color:  Color(0xff53B175), size: 28.sp),
                             ),
                           ],

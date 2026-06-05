@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:store_app/controllers/cart_controller.dart';
 import '../../controllers/whishlist_controller.dart';
 import '../../core/theme/app_color.dart';
 import '../widgets/store_elevated_btn.dart';

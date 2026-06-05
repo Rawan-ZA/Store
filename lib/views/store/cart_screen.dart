@@ -178,11 +178,9 @@ class _CartState extends State<Cart> {
                                     onPressed: () {
                                       controller.deleteFromCart(item.id);
                                     },
-                                    icon: const Icon(Icons.close, color: Color(0xff7C7C7C)),
+                                    icon:  Icon(Icons.close, color: Color(0xff7C7C7C)),
                                   ),
                                   SizedBox(height: 30.h),
-
-                                  // عرض القيمة النظيفة الخالية من الأصفار المزعجة هنا
                                   StoreText(
                                     value: "\$$priceToShow",
                                     color: const Color(0xff121212),
@@ -196,55 +194,118 @@ class _CartState extends State<Cart> {
                         );
                       },
                     ),
-
-                    // 🟢 الجزء الجديد: عرض السعر الإجمالي الكلي من السيرفر (Total Price)
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 10.h),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          StoreText(
-                            value: "Total Price",
-                            color: const Color(0xff181725),
-                            fontWeight: FontWeight.bold,
-                            fontSize: 18.sp,
-                          ),
-                          Builder(
-                            builder: (context) {
-                              // قراءة الـ finalTotalCost وتحويله برمجياً لـ double احتياطاً لتنظيف الأصفار
-                              final double finalCost = double.tryParse(controller.finalTotalCost.toString()) ?? 0.0;
-                              String formattedTotal = finalCost.toStringAsFixed(2).replaceAll(RegExp(r'\.00$|(?<=\.\d)0$'), '');
-
-                              return StoreText(
-                                value: "\$$formattedTotal",
-                                color: const Color(0xff181725),
-                                fontWeight: FontWeight.bold,
-                                fontSize: 18.sp,
-                              );
-                            },
+                    Container(
+                      padding: EdgeInsets.symmetric(horizontal: 25.w, vertical: 20.h),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.05),
+                            spreadRadius: 1,
+                            blurRadius: 15,
+                            offset:  Offset(0, -5),
                           ),
                         ],
+                        borderRadius: BorderRadius.all(Radius.circular(25).r),
                       ),
-                    ),
+                      child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                StoreText(
+                                  value: "Subtotal",
+                                  color:  Color(0xff7C7C7C),
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 14.sp,
+                                ),
+                                Builder(
+                                  builder: (context) {
+                                    final double finalCost = double.tryParse(controller.finalTotalCost.toString()) ?? 0.0;
+                                    String formattedTotal = finalCost.toStringAsFixed(2).replaceAll(RegExp(r'\.00$|(?<=\.\d)0$'), '');
+                                    return StoreText(
+                                      value: "\$$formattedTotal",
+                                      color:  Color(0xff7C7C7C),
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 14.sp,
+                                    );
+                                  },
+                                ),
+                              ],
+                            ),
 
-                    // زر الانتقال إلى شاشة الدفع والـ Bottom Sheet
-                    SizedBox(
-                      height: 67.h,
-                      width: 364.w,
-                      child: StoreElevatedBtn(
-                        value: "Go to Checkout".tr,
-                        color: AppColor.mainColor,
-                        borderRadius: BorderRadius.circular(19).r,
-                        onPressed: () {
-                          Get.bottomSheet(
-                            const CheckoutBottomSheet(),
-                            isScrollControlled: true,
-                            ignoreSafeArea: false,
-                          );
-                        },
+
+                            // 2. Delivery Row (Visual Placeholder or dynamic if supported by API)
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                StoreText(
+                                  value: "Delivery",
+                                  color: const Color(0xff7C7C7C),
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 14.sp,
+                                ),
+                                StoreText(
+                                  value: "Free",
+                                  color: AppColor.mainColor,
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 14.sp,
+                                ),
+                              ],
+                            ),
+
+                            // Divider line between breakdown and final total
+                            Padding(
+                              padding: EdgeInsets.symmetric(vertical: 12.h),
+                              child:  Divider(color: Color(0xffE2E2E2), thickness: 1),
+                            ),
+
+                            // 3. Main Highlighted Total Price Row
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                StoreText(
+                                  value: "Total Amount",
+                                  color: const Color(0xff181725),
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 18.sp,
+                                ),
+                                Builder(
+                                  builder: (context) {
+                                    final double finalCost = double.tryParse(controller.finalTotalCost.toString()) ?? 0.0;
+                                    String formattedTotal = finalCost.toStringAsFixed(2).replaceAll(RegExp(r'\.00$|(?<=\.\d)0$'), '');
+                                    return StoreText(
+                                      value: "\$$formattedTotal",
+                                      color: const Color(0xff181725),
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 22.sp, // Made significantly bolder and larger
+                                    );
+                                  },
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 20.h),
+                            SizedBox(
+                              height: 65.h,
+                              width: double.infinity,
+                              child: StoreElevatedBtn(
+                                value: "Go to Checkout".tr,
+                                color: AppColor.mainColor,
+                                borderRadius: BorderRadius.circular(19).r,
+                                onPressed: () {
+                                  Get.bottomSheet(
+                                    CheckoutBottomSheet(),
+                                    isScrollControlled: true,
+                                    ignoreSafeArea: false,
+                                  );
+                                },
+                              ),
+                            ),
+                            SizedBox(height: 30.h,)
+                          ],
+                        ),
                       ),
-                    ),
-                    SizedBox(height: 10.h), // مسافة أمان إضافية بالأسفل
                   ],
                 ),
               ),

@@ -6,11 +6,13 @@ import 'package:store_app/controllers/network_controller.dart';
 import 'package:store_app/core/localization/language_controller.dart';
 import 'package:store_app/routes/app_pages.dart';
 import 'package:store_app/routes/app_routes.dart';
+import 'package:store_app/views/checkout/orders_screen.dart';
 import 'controllers/address_controller.dart';
 import 'controllers/auth_controller.dart';
 import 'controllers/cart_controller.dart';
 import 'controllers/category_controller.dart';
 import 'controllers/information_controller.dart';
+import 'controllers/order_controller.dart';
 import 'controllers/profile_controller.dart';
 import 'controllers/whishlist_controller.dart';
 import 'core/localization/storaged_services.dart';
@@ -19,18 +21,19 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:firebase_core/firebase_core.dart';
 
 void main() async{
+   WidgetsFlutterBinding.ensureInitialized();
+ await Firebase.initializeApp();
   HttpOverrides.global = MyHttpOverrides();
-  WidgetsFlutterBinding.ensureInitialized();
   await Get.putAsync(() => StorageService().init());
   Get.put(CategoryController());
    Get.put(InformationController());
   Get.put(FavoriteController(),);
+  Get.put(OrderController());
   Get.put(CartController(),);
   Get.put(ProfileController(),);
    Get.put(AddressController());
   Get.lazyPut(()=>LanguageController());
   Get.put(AuthController());
-  Firebase.initializeApp();
   var storage = Get.find<StorageService>();
   String? token = Get.find<StorageService>().read('token');
   bool isFirstTime = storage.read('isFirstTime') ?? true;
@@ -66,7 +69,7 @@ class MyApp extends StatelessWidget {
         locale: languageController.currentLocale.value,
         fallbackLocale:Locale("ar","SA") ,
         debugShowCheckedModeBanner: false,
-        // home: Home(),
+        // home: OrdersScreen(),
         builder: EasyLoading.init(),
         initialBinding: BindingsBuilder((){
           Get.put(NetworkController(),permanent: true);
